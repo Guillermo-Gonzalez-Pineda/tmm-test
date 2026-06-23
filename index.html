@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TMM · Banco de preguntas tipo test</title>
+  <meta name="description" content="Test de práctica de Teoría de Máquinas y Mecanismos." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-grid">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">⌖</span>
+        <div class="brand-text">
+          <h1>Teoría de Máquinas y Mecanismos</h1>
+          <p class="eyebrow">Banco de preguntas tipo test · práctica de examen</p>
+        </div>
+      </div>
+      <dl class="readout" aria-label="Marcador de la sesión">
+        <div><dt>Pregunta</dt><dd id="stat-pos">–</dd></div>
+        <div><dt>Aciertos</dt><dd id="stat-hits">0</dd></div>
+        <div><dt>En banco</dt><dd id="stat-total">0</dd></div>
+      </dl>
+    </div>
+    <div class="ruler" aria-hidden="true"></div>
+  </header>
+
+  <section class="toolbar">
+    <div class="wrap toolbar-grid">
+      <label class="field">
+        <span>Tema</span>
+        <select id="f-tema"><option value="">Todos</option></select>
+      </label>
+      <label class="field">
+        <span>Fuente</span>
+        <select id="f-fuente"><option value="">Todas</option></select>
+      </label>
+      <label class="field">
+        <span>Dificultad</span>
+        <select id="f-dif">
+          <option value="">Todas</option>
+          <option value="facil">Fácil</option>
+          <option value="media">Media</option>
+          <option value="dificil">Difícil</option>
+        </select>
+      </label>
+      <label class="field check">
+        <input type="checkbox" id="f-shuffle" />
+        <span>Barajar</span>
+      </label>
+      <button id="btn-reset" class="btn ghost" type="button">Reiniciar</button>
+    </div>
+  </section>
+
+  <main class="deck">
+    <div class="wrap">
+      <article id="card" class="card" hidden>
+        <div class="meta" id="meta"></div>
+
+        <p class="enunciado" id="enunciado"></p>
+
+        <figure class="plate" id="figure" hidden>
+          <img id="fig-img" alt="Figura del enunciado" />
+          <figcaption id="fig-cap">Figura</figcaption>
+        </figure>
+
+        <ul class="options" id="options" role="listbox" aria-label="Opciones de respuesta"></ul>
+
+        <div class="feedback" id="feedback" hidden>
+          <p class="verdict" id="verdict"></p>
+          <p class="explain" id="explain"></p>
+        </div>
+      </article>
+
+      <div id="state-msg" class="state-msg"></div>
+
+      <nav class="navbar" aria-label="Navegación de preguntas">
+        <button id="btn-prev" class="btn" type="button">← Anterior</button>
+        <div class="progress" aria-hidden="true"><span id="progress-fill"></span></div>
+        <button id="btn-next" class="btn primary" type="button">Siguiente →</button>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Pulsa <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> para responder · <kbd>←</kbd> <kbd>→</kbd> para navegar.</p>
+    </div>
+  </footer>
+
+  <script src="./js/app.js" defer></script>
+</body>
+</html>

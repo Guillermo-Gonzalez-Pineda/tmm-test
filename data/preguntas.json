@@ -1,0 +1,636 @@
+{
+  "meta": {
+    "asignatura": "Teoría de Máquinas y Mecanismos",
+    "version": "1.0",
+    "actualizado": "2026-06-23",
+    "nota": "El campo 'imagen' es opcional. Si es null, la web intenta cargar images/<id>.png y, si no existe, oculta el hueco de la figura. Convención recomendada: nombra cada figura como el id de su pregunta.",
+    "temas": {
+      "0": "Introducción",
+      "1": "Generalidades (GDL, Grashof, tipos)",
+      "2": "Mecanismos de barras",
+      "3": "Análisis de posición",
+      "4": "Análisis de velocidades (CIR)",
+      "5": "Análisis de aceleraciones",
+      "6": "Pares superiores (Coriolis, levas, rodadura)",
+      "7": "Análisis estático",
+      "8": "Análisis dinámico (D'Alembert)",
+      "9": "Engranajes, trenes y poleas"
+    }
+  },
+  "preguntas": [
+    {
+      "id": "2526-01", "fuente": "Examen teoría 2025-2026", "tema": 4, "dificultad": "media",
+      "imagen": null,
+      "enunciado": "Para el mecanismo de la figura (cruz de malta), donde los eslabones 2 y 3 están conectados mediante un pasador con dos grados de libertad, indicar dónde se encuentra el CIR I₂₃.",
+      "opciones": [
+        {"id": "a", "texto": "I₂₃ → ∞"},
+        {"id": "b", "texto": "I₂₃ en el punto inferior marcado"},
+        {"id": "c", "texto": "I₂₃ en la perpendicular a las superficies de contacto, en un punto indeterminado"}
+      ],
+      "correcta": "c",
+      "explicacion": "Los CIR I₁₂ e I₁₃ son los pares de rotación (1-2) y (1-3). Como entre 2 y 3 el contacto es de rodadura más deslizamiento, el CIR I₂₃ se sitúa sobre la perpendicular común a las superficies de contacto, en un punto que se obtiene aplicando el teorema de los tres centros.",
+      "tags": ["CIR", "teorema 3 centros", "pares superiores"]
+    },
+    {
+      "id": "2526-02", "fuente": "Examen teoría 2025-2026", "tema": 2, "dificultad": "facil",
+      "imagen": null,
+      "enunciado": "En la figura se muestra un mecanismo triturador de rocas. ¿Qué tipo de mecanismo es?",
+      "opciones": [
+        {"id": "a", "texto": "Biela – manivela"},
+        {"id": "b", "texto": "Cuadrilátero articulado"},
+        {"id": "c", "texto": "Mecanismo de Watt"}
+      ],
+      "correcta": "b",
+      "explicacion": "Identificando los cuatro eslabones (bancada y barras 2, 3 y 4 unidas por pares de rotación) el mecanismo es un cuadrilátero articulado.",
+      "tags": ["tipos de mecanismo", "cuadrilátero"]
+    },
+    {
+      "id": "2526-03", "fuente": "Examen teoría 2025-2026", "tema": 1, "dificultad": "media",
+      "imagen": null,
+      "enunciado": "El mecanismo mostrado se apoya en la plataforma fija de un camión y se utiliza para subir cargas a las bodegas de los aviones. ¿Cuántos grados de libertad tiene?",
+      "opciones": [
+        {"id": "a", "texto": "1"},
+        {"id": "b", "texto": "2"},
+        {"id": "c", "texto": "3"}
+      ],
+      "correcta": "a",
+      "explicacion": "Con b = 4 eslabones, j₁ = 3 pares de rotación y j₂ = 2 pares de rotación-traslación: m = 3·(4−1) − 2·3 − 2 = 1 GDL (criterio de Kutzbach).",
+      "tags": ["GDL", "Kutzbach"]
+    },
+    {
+      "id": "2526-04", "fuente": "Examen teoría 2025-2026", "tema": 2, "dificultad": "dificil",
+      "imagen": null,
+      "enunciado": "¿Qué tipo de cuadrilátero articulado es el mostrado? Datos: R_AO₂ = 90 mm, R_BA = R_CB = 180 mm, θ₂ = 40°. Las barras 3 y 4 son perpendiculares en este instante.",
+      "opciones": [
+        {"id": "a", "texto": "Manivela – balancín"},
+        {"id": "b", "texto": "Doble manivela"},
+        {"id": "c", "texto": "Doble balancín"}
+      ],
+      "correcta": "c",
+      "explicacion": "Bancada R_O4O2 = 270/cos40 ≈ 352,46 mm y salida R_BO4 = 270·tg40 ≈ 226,56 mm. Grashof (Lmín + Lmáx ≤ suma de intermedias): 90 + 352,46 ≤ 180 + 226,56 → 442,46 ≤ 406,56, NO se cumple. Al no ser de Grashof, es un doble balancín.",
+      "tags": ["Grashof", "clasificación"]
+    },
+    {
+      "id": "2526-05", "fuente": "Examen teoría 2025-2026", "tema": 1, "dificultad": "dificil",
+      "imagen": null,
+      "enunciado": "La barra 2 gira con rotación pura mientras la placa 4 describe una traslación rectilínea. En consecuencia, el movimiento de la corredera 3 será de:",
+      "opciones": [
+        {"id": "a", "texto": "Rotación + traslación en el mecanismo izquierdo y traslación curvilínea en el derecho"},
+        {"id": "b", "texto": "Rotación + traslación en el izquierdo y traslación rectilínea en el derecho"},
+        {"id": "c", "texto": "Rotación + traslación en ambos mecanismos"}
+      ],
+      "correcta": "a",
+      "explicacion": "Izquierda: el movimiento aparente de 3 respecto a 4 es rotación + traslación; sumado a la traslación de la placa da rotación + traslación. Derecha: el aparente es traslación rectilínea; sumado a la traslación de la placa en dirección perpendicular resulta traslación curvilínea.",
+      "tags": ["tipos de movimiento", "movimiento relativo"]
+    },
+    {
+      "id": "2526-06", "fuente": "Examen teoría 2025-2026", "tema": 5, "dificultad": "dificil",
+      "imagen": null,
+      "enunciado": "Cuadrilátero tipo paralelogramo. Si la barra de entrada gira con aceleración angular α₂ pero sin velocidad angular (arranque del motor), los módulos de velocidades y aceleraciones de A y B serán:",
+      "opciones": [
+        {"id": "a", "texto": "V_A = V_B = 0 ; A_A = A_B ≠ 0"},
+        {"id": "b", "texto": "V_A = V_B = 0 ; A_A = A_B = 0"},
+        {"id": "c", "texto": "V_A = V_B ≠ 0 ; A_A = A_B ≠ 0"}
+      ],
+      "correcta": "a",
+      "explicacion": "La acopladora del paralelogramo tiene traslación curvilínea. En el arranque hay α pero no ω, así que V_A = V_B = 0. Como la barra 3 traslada, A_A = A_B (sólo tangencial, A = α₂ × R_AO₂), distinta de cero.",
+      "tags": ["paralelogramo", "arranque", "traslación curvilínea"]
+    },
+    {
+      "id": "2526-07", "fuente": "Examen teoría 2025-2026", "tema": 5, "dificultad": "dificil",
+      "imagen": null,
+      "enunciado": "Un rodillo de radio R se mueve con rodadura pura sobre una superficie horizontal, con V_C hacia la izquierda y A_C hacia la derecha. ¿Cuál es el polígono de aceleraciones correcto?",
+      "opciones": [
+        {"id": "a", "texto": "Polígono a)"},
+        {"id": "b", "texto": "Polígono b)"},
+        {"id": "c", "texto": "Polígono c)"}
+      ],
+      "correcta": "a",
+      "explicacion": "Con rodadura pura la V del punto de contacto es nula y el polígono de velocidades se reduce a una línea. Para aceleraciones: A_O₁ = 0; normal A^n_CO₂ = −ω₂²·R_CO₂; tangencial A^t_CO₂ = α₂ × R_CO₂; y A'_O2/1 perpendicular a las superficies de contacto. El cierre corresponde a la opción a).",
+      "tags": ["rodadura", "polígono de aceleraciones"]
+    },
+    {
+      "id": "2526-08", "fuente": "Examen teoría 2025-2026", "tema": 9, "dificultad": "media",
+      "imagen": null,
+      "enunciado": "Mecanismo ideal con un par de engranajes de radios primitivos R₂ y R₃ y dos poleas de radios R₄ y R₅. Si R₃ > R₂ y R₅ > R₄, se cumplirá que:",
+      "opciones": [
+        {"id": "a", "texto": "La velocidad de salida será menor que la de entrada; en cambio el par de salida será mayor que el de entrada"},
+        {"id": "b", "texto": "La velocidad de salida será menor; igualmente el par de salida será menor que el de entrada"},
+        {"id": "c", "texto": "La velocidad de salida será mayor; en cambio el par de salida será menor que el de entrada"}
+      ],
+      "correcta": "a",
+      "explicacion": "i = nₑ/nₛ = (R₃·R₅)/(R₂·R₄). Como R₃ > R₂ y R₅ > R₄, entonces nₛ < nₑ. Al ser ideal (η = 1) la potencia se conserva (M·ω = cte), por lo que M_salida > M_entrada.",
+      "tags": ["engranajes", "poleas", "relación de transmisión"]
+    },
+    {
+      "id": "2526-09", "fuente": "Examen teoría 2025-2026", "tema": 7, "dificultad": "dificil",
+      "imagen": null,
+      "enunciado": "Actúa una fuerza F_B en la corredera 4 horizontal hacia la derecha. Si el sistema se equilibra estáticamente con un momento motor en la barra 2, la fuerza F₆₅:",
+      "opciones": [
+        {"id": "a", "texto": "Es nula"},
+        {"id": "b", "texto": "Tiene dirección perpendicular a las superficies de contacto de los eslabones 1 y 6"},
+        {"id": "c", "texto": "Tiene la dirección AC"}
+      ],
+      "correcta": "a",
+      "explicacion": "En A concurren las fuerzas de restricción entre 2, 3 y 5, por lo que F₆₅ debería tener dirección CA. Pero la barra 6, sin fuerzas exteriores, sólo tendría dos fuerzas horizontales (F₁₆ y F₅₆) que por acción–reacción no pueden tener direcciones distintas: son nulas. Las barras 5 y 6 no están sometidas a esfuerzo y F₆₅ es nula.",
+      "tags": ["estático", "fuerzas de restricción"]
+    },
+    {
+      "id": "2526-10", "fuente": "Examen teoría 2025-2026", "tema": 8, "dificultad": "media",
+      "imagen": null,
+      "enunciado": "Cuadrilátero con la barra 2 girando a ω₂ constante. Masas m₂ y m₃ en barras 2 y 3; masa de la barra 4 despreciable. ¿Qué esfuerzos de inercia aparecen si 3 y 4 tienen aceleración angular?",
+      "opciones": [
+        {"id": "a", "texto": "Solamente una fuerza de inercia en la barra 2"},
+        {"id": "b", "texto": "Una fuerza de inercia en la barra 2 y otra en la barra 3"},
+        {"id": "c", "texto": "Una fuerza de inercia en la barra 2, una fuerza de inercia en la barra 3 y un momento de inercia en la barra 3"}
+      ],
+      "correcta": "c",
+      "explicacion": "Barra 2 a ω constante (sin α): sólo fuerza de inercia (−m₂·a_G2), sin par. Barra 3 con α: fuerza de inercia (−m₃·a_G3) y par de inercia (−I_G3·α₃). Barra 4 de masa despreciable: ni fuerza ni momento de inercia.",
+      "tags": ["dinámico", "fuerzas de inercia", "par de inercia"]
+    },
+
+    {
+      "id": "p1-01", "fuente": "Prueba 1 (2025-2026)", "tema": 1, "dificultad": "facil",
+      "imagen": null,
+      "enunciado": "Para el mecanismo representado, determinar la afirmación correcta sobre las barras ternarias.",
+      "opciones": [
+        {"id": "a", "texto": "El mecanismo tiene dos barras ternarias"},
+        {"id": "b", "texto": "El mecanismo tiene una única barra ternaria"},
+        {"id": "c", "texto": "El mecanismo no tiene barras ternarias"}
+      ],
+      "correcta": "a",
+      "explicacion": "El mecanismo tiene dos barras ternarias: la 1 y la 3.",
+      "tags": ["barras ternarias"]
+    },
+    {
+      "id": "p1-02", "fuente": "Prueba 1 (2025-2026)", "tema": 1, "dificultad": "media",
+      "imagen": null,
+      "enunciado": "¿Cuántos grados de libertad tiene el sistema mecánico mostrado?",
+      "opciones": [
+        {"id": "a", "texto": "0"},
+        {"id": "b", "texto": "-1"},
+        {"id": "c", "texto": "1"}
+      ],
+      "correcta": "b",
+      "explicacion": "Con b = 6, j₁ = 8 pares (rotación y un prismático) y j₂ = 0: m = 3·(6−1) − 2·8 = −1. Es una estructura hiperestática de primer grado (la barra ternaria triangular no permite movimiento relativo entre sus lados).",
+      "tags": ["GDL", "Kutzbach", "estructura"]
+    },
+    {
+      "id": "p1-03", "fuente": "Prueba 1 (2025-2026)", "tema": 1, "dificultad": "media",
+      "imagen": null,
+      "enunciado": "Atendiendo a los grados de libertad del mecanismo (manivela engranando con una rueda dentada), indique la opción correcta.",
+      "opciones": [
+        {"id": "a", "texto": "El mecanismo es desmodrómico"},
+        {"id": "b", "texto": "El mecanismo es libre"},
+        {"id": "c", "texto": "El mecanismo es una estructura isostática"}
+      ],
+      "correcta": "b",
+      "explicacion": "Con b = 4, j₁ = 3 pares de rotación y j₂ = 1 par de engranaje: m = 3·(4−1) − 2·3 − 1 = 2. Al tener 2 GDL es un mecanismo libre.",
+      "tags": ["GDL", "engranaje", "desmodrómico"]
+    },
+    {
+      "id": "p1-04", "fuente": "Prueba 1 (2025-2026)", "tema": 2, "dificultad": "facil",
+      "imagen": null,
+      "enunciado": "El mecanismo de cuatro barras se utiliza para desplazar cajas sobre una superficie horizontal. ¿Qué mecanismo es?",
+      "opciones": [
+        {"id": "a", "texto": "Mecanismo biela – manivela"},
+        {"id": "b", "texto": "Yugo escocés"},
+        {"id": "c", "texto": "Mecanismo de doble corredera"}
+      ],
+      "correcta": "a",
+      "explicacion": "Es un biela – manivela (manivela 2, biela 3 y corredera 4).",
+      "tags": ["biela-manivela", "tipos"]
+    },
+    {
+      "id": "p1-05", "fuente": "Prueba 1 (2025-2026)", "tema": 2, "dificultad": "media",
+      "imagen": null,
+      "enunciado": "El mecanismo de la figura (seis barras, dos barras ternarias) es un mecanismo:",
+      "opciones": [
+        {"id": "a", "texto": "De Watt"},
+        {"id": "b", "texto": "De Stephenson"},
+        {"id": "c", "texto": "De 5 barras"}
+      ],
+      "correcta": "a",
+      "explicacion": "Las barras ternarias son la 1 y la 4 y son contiguas (comparten un par), por lo que el mecanismo es de Watt.",
+      "tags": ["Watt", "Stephenson", "seis barras"]
+    },
+    {
+      "id": "p1-06", "fuente": "Prueba 1 (2025-2026)", "tema": 2, "dificultad": "media",
+      "imagen": null,
+      "enunciado": "Mecanismo de rociado de un lavadero: el eslabón motor debe dar vueltas completas y el rociador no. Con a = 200, b = 76, c = 130, d = 100 mm, ¿cumple las especificaciones?",
+      "opciones": [
+        {"id": "a", "texto": "Sí. Es manivela – balancín, siendo el eslabón motor el que da vueltas completas"},
+        {"id": "b", "texto": "No. Es manivela – balancín pero es el rociador el que da vueltas completas"},
+        {"id": "c", "texto": "No. El cuadrilátero es del tipo doble balancín"}
+      ],
+      "correcta": "c",
+      "explicacion": "Grashof: 76 + 200 ≤ 100 + 130 → 276 ≤ 230, NO se cumple. Al no ser de Grashof es un doble balancín y no cumple las especificaciones.",
+      "tags": ["Grashof", "manivela-balancín"]
+    },
+    {
+      "id": "p1-07", "fuente": "Prueba 1 (2025-2026)", "tema": 2, "dificultad": "media",
+      "imagen": null,
+      "enunciado": "Aplique la Ley de Grashof. Datos: a = 100, b = 200, c = 350, d = 400 mm.",
+      "opciones": [
+        {"id": "a", "texto": "Si a es la bancada, el mecanismo es manivela – balancín"},
+        {"id": "b", "texto": "Si a es la bancada, el mecanismo es doble balancín"},
+        {"id": "c", "texto": "Si a es la bancada, el mecanismo es doble manivela"}
+      ],
+      "correcta": "c",
+      "explicacion": "Grashof: 100 + 400 ≤ 200 + 350 → 500 ≤ 550, se cumple. Como la barra más corta (a) es la bancada, el mecanismo es doble manivela.",
+      "tags": ["Grashof", "doble manivela"]
+    },
+    {
+      "id": "p1-08", "fuente": "Prueba 1 (2025-2026)", "tema": 2, "dificultad": "dificil",
+      "imagen": null,
+      "enunciado": "Modelo de silla plegable. Sustituido por un mecanismo de barras articuladas equivalente (referencia: el respaldo), ¿qué mecanismo sería?",
+      "opciones": [
+        {"id": "a", "texto": "Un mecanismo biela – manivela"},
+        {"id": "b", "texto": "Una inversión cinemática del biela – manivela"},
+        {"id": "c", "texto": "Un cuadrilátero articulado"}
+      ],
+      "correcta": "a",
+      "explicacion": "Tomando el respaldo como bancada y el asiento como barra 3, entre ambos hay un par superior (rotación + traslación) que se sustituye por dos pares inferiores (prismático y de rotación) añadiendo una barra 4. El equivalente es un biela – manivela.",
+      "tags": ["mecanismo equivalente", "par superior"]
+    },
+    {
+      "id": "p1-09", "fuente": "Prueba 1 (2025-2026)", "tema": 2, "dificultad": "dificil",
+      "imagen": null,
+      "enunciado": "Para el mecanismo representado, señale la opción correcta:",
+      "opciones": [
+        {"id": "a", "texto": "Es una variación del biela-manivela, pero no equivalente a un biela-manivela"},
+        {"id": "b", "texto": "No es una variación del biela-manivela ni equivalente"},
+        {"id": "c", "texto": "Es equivalente a un mecanismo biela – manivela"}
+      ],
+      "correcta": "c",
+      "explicacion": "Entre 2 y 3 hay un par superior de dos GDL (rotación + traslación). Sustituyéndolo por dos pares inferiores con una nueva barra entre ellos se obtiene un mecanismo equivalente al biela – manivela.",
+      "tags": ["mecanismo equivalente", "par superior"]
+    },
+    {
+      "id": "p1-10", "fuente": "Prueba 1 (2025-2026)", "tema": 1, "dificultad": "media",
+      "imagen": null,
+      "enunciado": "El movimiento respecto del sistema de referencia absoluto (x,y) que describe la barra 5 es:",
+      "opciones": [
+        {"id": "a", "texto": "Traslación curvilínea"},
+        {"id": "b", "texto": "Traslación rectilínea"},
+        {"id": "c", "texto": "Traslación y rotación"}
+      ],
+      "correcta": "c",
+      "explicacion": "La barra 6 tiene rotación pura y la corredera 5 desliza por la ranura recta de 6, por lo que el eslabón 5 describe traslación y rotación.",
+      "tags": ["tipos de movimiento"]
+    },
+
+    {
+      "id": "p2-01", "fuente": "Prueba 2 (2025-2026)", "tema": 4, "dificultad": "media",
+      "imagen": null,
+      "enunciado": "La barra 2 gira con sentido horario. Si en la posición mostrada la manivela es perpendicular a la trayectoria de la corredera, la velocidad angular de la barra 3 será:",
+      "opciones": [
+        {"id": "a", "texto": "Cero"},
+        {"id": "b", "texto": "Distinta de cero, sentido horario"},
+        {"id": "c", "texto": "Distinta de cero, sentido antihorario"}
+      ],
+      "correcta": "a",
+      "explicacion": "Dibujando el polígono de velocidades (V_B = V_A + V_BA y V_C = V_B + V_CB) resulta V_CB = 0, por lo que ω₃ = V_CB / R_CB = 0.",
+      "tags": ["velocidades", "polígono"]
+    },
+    {
+      "id": "p2-02", "fuente": "Prueba 2 (2025-2026)", "tema": 4, "dificultad": "media",
+      "imagen": null,
+      "enunciado": "Rodillo en rodadura pura con el suelo y la corredera en el punto más bajo de su trayectoria. Los CIR I₁₂, I₁₃ e I₁₄ se sitúan respectivamente en:",
+      "opciones": [
+        {"id": "a", "texto": "I₁₂ en el punto O, I₁₃ en el infinito, I₁₄ en el punto C"},
+        {"id": "b", "texto": "I₁₂ en el infinito, I₁₃ en el infinito, I₁₄ en el punto C"},
+        {"id": "c", "texto": "I₁₂ en O, I₁₃ también en O, I₁₄ en C"}
+      ],
+      "correcta": "a",
+      "explicacion": "Rodadura pura → I₁₂ en el punto de contacto O. La corredera 4 describe un círculo con centro en C → I₁₄ en C. Por el teorema de los tres centros, la recta I₁₂I₂₃ es paralela a I₁₄I₃₄, por lo que I₁₃ queda en el infinito.",
+      "tags": ["CIR", "rodadura", "teorema 3 centros"]
+    },
+    {
+      "id": "p2-03", "fuente": "Prueba 2 (2025-2026)", "tema": 8, "dificultad": "facil",
+      "imagen": null,
+      "enunciado": "Según el principio de D'Alembert, un sólido sometido a fuerzas y momentos externos más una fuerza ficticia de inercia y un momento ficticio de inercia permanece en equilibrio estático. Por tanto:",
+      "opciones": [
+        {"id": "a", "texto": "Σ F − m·A_G = 0 ; Σ T − I_G·ε = 0"},
+        {"id": "b", "texto": "Σ F + m·A_G = 0 ; Σ T + I_G·ε = 0"},
+        {"id": "c", "texto": "Σ F − m·A_G = 0 ; Σ T + I_G·ε = 0"}
+      ],
+      "correcta": "a",
+      "explicacion": "Añadiendo la fuerza de inercia (−m·A_G) y el par de inercia (−I_G·ε) al sistema real, el equilibrio dinámico se escribe como un equilibrio estático: Σ F − m·A_G = 0 y Σ T − I_G·ε = 0.",
+      "tags": ["D'Alembert", "equilibrio dinámico"]
+    },
+    {
+      "id": "p2-04", "fuente": "Prueba 2 (2025-2026)", "tema": 8, "dificultad": "dificil",
+      "imagen": null,
+      "enunciado": "En el biela–manivela se muestran las fuerzas de inercia resultantes de cada barra. Comparando con el polígono de aceleraciones, ¿cuál fuerza de inercia está mal representada?",
+      "opciones": [
+        {"id": "a", "texto": "F_I2"},
+        {"id": "b", "texto": "F_I3"},
+        {"id": "c", "texto": "F_I4"}
+      ],
+      "correcta": "a",
+      "explicacion": "La fuerza de inercia resultante (desviada) se desplaza respecto de G una distancia h = I_G·α / (m·A_G). Si un eslabón no tiene α, la fuerza de inercia pasa por G. La barra 2 gira a ω constante (α = 0, h = 0): la fuerza debe pasar por G₂, por lo que F_I2 es la mal representada.",
+      "tags": ["fuerzas de inercia", "fuerza desviada"]
+    },
+    {
+      "id": "p2-05", "fuente": "Prueba 2 (2025-2026)", "tema": 5, "dificultad": "media",
+      "imagen": null,
+      "enunciado": "La barra 2 gira con velocidad angular constante. Vistos los polígonos de velocidades y de aceleraciones, en este instante el eslabón 3 se encuentra:",
+      "opciones": [
+        {"id": "a", "texto": "Acelerando"},
+        {"id": "b", "texto": "Decelerando"},
+        {"id": "c", "texto": "Con velocidad constante"}
+      ],
+      "correcta": "a",
+      "explicacion": "La barra 3 tiene traslación pura. La velocidad del punto P₃ va hacia la derecha y su aceleración también va hacia la derecha (mismo sentido), por lo que el eslabón 3 está acelerando.",
+      "tags": ["aceleraciones", "polígono"]
+    },
+    {
+      "id": "p2-06", "fuente": "Prueba 2 (2025-2026)", "tema": 8, "dificultad": "dificil",
+      "imagen": null,
+      "enunciado": "El eslabón 3 (masa m₃, momento de inercia I_G3) está unido a los eslabones 2 y 4 en A y B. Conocidas A_G3, la dirección de la fuerza de ligadura con 2 (F₂₃) y que α₃ es antihoraria, ¿cuál es la dirección correcta de la fuerza de ligadura con 4 (F₄₃)?",
+      "opciones": [
+        {"id": "a", "texto": "Dirección a)"},
+        {"id": "b", "texto": "Dirección b)"},
+        {"id": "c", "texto": "Dirección c)"}
+      ],
+      "correcta": "c",
+      "explicacion": "La fuerza de inercia F_I3 = −m₃·A_G3 se desvía de G una distancia h = I_G3·α₃ / (m₃·A_G3), situándose de modo que genere un momento opuesto a α₃ (antihoraria). Esa fuerza corta a F₂₃ en un punto k; para no generar momentos, F₄₃ debe pasar por k → dirección c).",
+      "tags": ["fuerzas de ligadura", "fuerza desviada"]
+    },
+    {
+      "id": "p2-07", "fuente": "Prueba 2 (2025-2026)", "tema": 6, "dificultad": "media",
+      "imagen": null,
+      "enunciado": "El disco 2 rueda sin deslizar con velocidad angular constante. Señale la opción correcta sobre el punto O (de contacto).",
+      "opciones": [
+        {"id": "a", "texto": "La velocidad y la aceleración del punto O son nulas"},
+        {"id": "b", "texto": "La velocidad del punto O es nula, pero su aceleración no"},
+        {"id": "c", "texto": "La aceleración del punto O es nula, pero su velocidad no"}
+      ],
+      "correcta": "c",
+      "explicacion": "Como ω es constante el módulo de la velocidad no varía; como la trayectoria de O es una recta, tampoco varía su dirección. Por tanto la aceleración de O es nula, pero su velocidad no (en rodadura la velocidad instantánea del punto de contacto es nula, pero su aceleración apunta hacia el centro y no lo es; aquí se analiza el punto O fijo de la trayectoria).",
+      "tags": ["rodadura", "aceleración punto de contacto"]
+    },
+    {
+      "id": "p2-08", "fuente": "Prueba 2 (2025-2026)", "tema": 6, "dificultad": "media",
+      "imagen": null,
+      "enunciado": "El elemento 2 situado en A se desliza hacia arriba con velocidad constante. Si el elemento 4 es la barra ABC, indique la respuesta correcta sobre la aceleración de Coriolis del eslabón 4 respecto del 3:",
+      "opciones": [
+        {"id": "a", "texto": "Tiene la dirección de la barra 4"},
+        {"id": "b", "texto": "Es nula"},
+        {"id": "c", "texto": "Es perpendicular a la barra 4"}
+      ],
+      "correcta": "c",
+      "explicacion": "A_Coriolis = 2·ω₃ × V_(B4/3). La velocidad relativa V_(B4/3) es tangente a la trayectoria aparente (dirección AB) y ω₃ ≠ 0, por lo que la aceleración de Coriolis es distinta de cero y perpendicular a la barra 4.",
+      "tags": ["Coriolis", "aceleración relativa"]
+    },
+    {
+      "id": "p2-09", "fuente": "Prueba 2 (2025-2026)", "tema": 7, "dificultad": "media",
+      "imagen": null,
+      "enunciado": "En el cuadrilátero, conocida la fuerza F (aplicada en B), el par motor M aplicado en el eslabón 2 para equilibrar estáticamente el mecanismo:",
+      "opciones": [
+        {"id": "a", "texto": "Tendría sentido antihorario"},
+        {"id": "b", "texto": "Tendría sentido horario"},
+        {"id": "c", "texto": "Sería nulo"}
+      ],
+      "correcta": "b",
+      "explicacion": "F está aplicada en B; la acopladora está sometida a tres fuerzas concurrentes en B, por lo que F₂₃ tiene la dirección AB. Estableciendo el equilibrio de fuerzas se obtiene el sentido de F₂₃; como F₃₂ es su reacción, el par motor M debe oponerse al momento que genera y resulta de sentido horario.",
+      "tags": ["estático", "par motor"]
+    },
+    {
+      "id": "p2-10", "fuente": "Prueba 2 (2025-2026)", "tema": 5, "dificultad": "dificil",
+      "imagen": null,
+      "enunciado": "Para el eslabón 3 se conoce su polígono de aceleraciones, en el que las direcciones AB, AC y BC son paralelas a sus homónimas del eslabón. Determine la afirmación verdadera:",
+      "opciones": [
+        {"id": "a", "texto": "La aceleración angular del eslabón 3 es nula"},
+        {"id": "b", "texto": "La aceleración angular del eslabón 3 es antihoraria"},
+        {"id": "c", "texto": "La aceleración angular del eslabón 3 es horaria"}
+      ],
+      "correcta": "a",
+      "explicacion": "A_B = A_A + A_BA = A_A + A^n_BA + A^t_BA. Si en el polígono A_BA es paralela al segmento AB, sólo existe la componente normal A^n_BA y la tangencial A^t_BA es nula, lo que implica α₃ = 0.",
+      "tags": ["aceleraciones", "aceleración angular"]
+    },
+
+    {
+      "id": "2425-b03", "fuente": "Examen 2024-2025 (Bloque B)", "tema": 8, "dificultad": "media",
+      "imagen": null,
+      "enunciado": "Un sólido rígido de masa m y centro de masas G realiza un movimiento de rotación pura con velocidad angular ω y aceleración angular α respecto a un centro O que coincide con G.",
+      "opciones": [
+        {"id": "a", "texto": "La fuerza de inercia es nula y el par de inercia distinto de cero"},
+        {"id": "b", "texto": "El par de inercia es nulo y la fuerza de inercia distinta de cero"},
+        {"id": "c", "texto": "Tanto el par de inercia como la fuerza de inercia son nulos"}
+      ],
+      "correcta": "a",
+      "explicacion": "Si O coincide con G, la aceleración de G es nula, por lo que la fuerza de inercia (−m·A_G) es nula. Como hay aceleración angular α, el par de inercia (−I_G·α) es distinto de cero.",
+      "tags": ["dinámico", "fuerzas de inercia", "rotación pura"]
+    },
+    {
+      "id": "2425-b09", "fuente": "Examen 2024-2025 (Bloque B)", "tema": 7, "dificultad": "media",
+      "imagen": null,
+      "enunciado": "En el cuadrilátero articulado, conocida la fuerza F, el par motor M aplicado sobre el eslabón 2 para equilibrar estáticamente el mecanismo:",
+      "opciones": [
+        {"id": "a", "texto": "Tendría sentido horario"},
+        {"id": "b", "texto": "Tendría sentido antihorario"},
+        {"id": "c", "texto": "Sería nulo"}
+      ],
+      "correcta": "a",
+      "explicacion": "Analizando el equilibrio de la acopladora (tres fuerzas concurrentes) y trasladando la reacción al eslabón 2, el par motor debe oponerse al momento generado por la fuerza, resultando de sentido horario.",
+      "tags": ["estático", "par motor"]
+    },
+    {
+      "id": "2425-b10", "fuente": "Examen 2024-2025 (Bloque B)", "tema": 1, "dificultad": "media",
+      "imagen": null,
+      "enunciado": "Para el mecanismo de la figura, señale la opción correcta.",
+      "opciones": [
+        {"id": "a", "texto": "El mecanismo tiene seis barras y es desmodrómico"},
+        {"id": "b", "texto": "El mecanismo tiene siete barras y es desmodrómico"},
+        {"id": "c", "texto": "El mecanismo no es desmodrómico"}
+      ],
+      "correcta": "a",
+      "explicacion": "Contando los eslabones resultan seis barras y, con 1 GDL gobernado por una única entrada, el mecanismo es desmodrómico (movimiento determinado).",
+      "tags": ["GDL", "desmodrómico", "seis barras"]
+    },
+    {
+      "id": "2425-08", "fuente": "Examen 2024-2025", "tema": 9, "dificultad": "media",
+      "imagen": null,
+      "enunciado": "Se quiere levantar un peso P con el polipasto mostrado. ¿Cuál es el módulo de la fuerza mínima F que hay que realizar?",
+      "opciones": [
+        {"id": "a", "texto": "F = P/2"},
+        {"id": "b", "texto": "F = P/4"},
+        {"id": "c", "texto": "F = P/8"}
+      ],
+      "correcta": "b",
+      "explicacion": "El peso queda soportado por 4 ramales de cuerda (dos poleas móviles), por lo que la fuerza mínima necesaria es F = P/4.",
+      "tags": ["poleas", "polipasto"]
+    },
+    {
+      "id": "2324-01", "fuente": "Examen 2023-2024", "tema": 1, "dificultad": "media",
+      "imagen": null,
+      "enunciado": "Considerando que existe rodadura más deslizamiento en el contacto de la rueda con la superficie curva, indique la opción verdadera.",
+      "opciones": [
+        {"id": "a", "texto": "El mecanismo no tiene ningún grado de libertad"},
+        {"id": "b", "texto": "El mecanismo es desmodrómico"},
+        {"id": "c", "texto": "El mecanismo tiene más de un grado de libertad"}
+      ],
+      "correcta": "c",
+      "explicacion": "El contacto de rodadura más deslizamiento es un par superior de dos GDL, lo que eleva el número de grados de libertad: el mecanismo tiene más de un grado de libertad.",
+      "tags": ["GDL", "par superior", "rodadura+deslizamiento"]
+    },
+    {
+      "id": "2324-02", "fuente": "Examen 2023-2024", "tema": 2, "dificultad": "dificil",
+      "imagen": null,
+      "enunciado": "Longitudes: O₂A = 475, AP = 575, AB = 750, O₂O₄ = 1225, PB = 275 y PO₄ = 775 mm. Indique la afirmación verdadera.",
+      "opciones": [
+        {"id": "a", "texto": "El mecanismo es doble balancín"},
+        {"id": "b", "texto": "La barra de entrada y la acopladora son manivelas"},
+        {"id": "c", "texto": "La barra de entrada da vueltas completas y la de salida es balancín"}
+      ],
+      "correcta": "a",
+      "explicacion": "Aplicando Grashof con las longitudes del cuadrilátero equivalente, la suma de la más corta y la más larga supera la de las intermedias: no se cumple Grashof y el mecanismo es doble balancín.",
+      "tags": ["Grashof", "doble balancín"]
+    },
+    {
+      "id": "2324-03", "fuente": "Examen 2023-2024", "tema": 6, "dificultad": "media",
+      "imagen": null,
+      "enunciado": "El disco 2 rueda sin deslizar con velocidad angular ω₂ constante, arrastrando al eslabón 3. Señale la opción correcta.",
+      "opciones": [
+        {"id": "a", "texto": "La aceleración del punto O es nula"},
+        {"id": "b", "texto": "La aceleración del punto C es nula"},
+        {"id": "c", "texto": "La aceleración del punto O es horizontal"}
+      ],
+      "correcta": "b",
+      "explicacion": "El centro del disco (C) se mueve en línea recta con velocidad constante (ω cte y rodadura), por lo que su aceleración es nula. El punto de contacto O, en cambio, tiene aceleración dirigida hacia el centro.",
+      "tags": ["rodadura", "aceleraciones"]
+    },
+    {
+      "id": "2324-04", "fuente": "Examen 2023-2024", "tema": 7, "dificultad": "media",
+      "imagen": null,
+      "enunciado": "En el cuadrilátero articulado, conocida la fuerza F, el par motor M que equilibraría estáticamente el mecanismo:",
+      "opciones": [
+        {"id": "a", "texto": "Tendría sentido antihorario"},
+        {"id": "b", "texto": "Tendría sentido horario"},
+        {"id": "c", "texto": "No es posible equilibrarlo con un par en la barra 2"}
+      ],
+      "correcta": "b",
+      "explicacion": "Por equilibrio de la acopladora y traslado de la reacción al eslabón motor, el par M debe oponerse al momento de la fuerza F, resultando de sentido horario.",
+      "tags": ["estático", "par motor"]
+    },
+    {
+      "id": "2223-01", "fuente": "Examen 2022-2023", "tema": 1, "dificultad": "facil",
+      "imagen": null,
+      "enunciado": "¿Cuántos eslabones tiene la prensa mecánica mostrada?",
+      "opciones": [
+        {"id": "a", "texto": "6"},
+        {"id": "b", "texto": "5"},
+        {"id": "c", "texto": "7"}
+      ],
+      "correcta": "a",
+      "explicacion": "Dibujando el diagrama cinemático se identifican seis eslabones, por lo que el mecanismo es de seis barras.",
+      "tags": ["eslabones", "diagrama cinemático"]
+    },
+    {
+      "id": "2223-02", "fuente": "Examen 2022-2023", "tema": 1, "dificultad": "media",
+      "imagen": null,
+      "enunciado": "Bicicleta elíptica de gimnasio. Si las barras 2 y 4 son paralelas y de igual longitud, el movimiento del eslabón 3 es de tipo:",
+      "opciones": [
+        {"id": "a", "texto": "Traslación y rotación"},
+        {"id": "b", "texto": "Traslación rectilínea"},
+        {"id": "c", "texto": "Traslación curvilínea"}
+      ],
+      "correcta": "c",
+      "explicacion": "Las barras de entrada y salida son iguales y paralelas (paralelogramo): los puntos C y D describen arcos iguales en tiempos iguales, por lo que la acopladora 3 tiene traslación curvilínea (se mantiene en posición vertical a lo largo del ciclo).",
+      "tags": ["paralelogramo", "traslación curvilínea"]
+    },
+    {
+      "id": "2223-03", "fuente": "Examen 2022-2023", "tema": 4, "dificultad": "media",
+      "imagen": null,
+      "enunciado": "El cuadrilátero articulado se utiliza para desplazar un peso W aplicando un momento motor M en la barra 2.",
+      "opciones": [
+        {"id": "a", "texto": "Tanto la velocidad angular como la aceleración angular de las barras 2 y 3 son diferentes"},
+        {"id": "b", "texto": "La velocidad angular de las barras 2 y 3 son iguales, pero no las aceleraciones angulares"},
+        {"id": "c", "texto": "La velocidad angular de 2 y 3 son iguales y no poseen aceleración angular"}
+      ],
+      "correcta": "a",
+      "explicacion": "Al ser 2 una guía curva, las velocidades y aceleraciones angulares de la guía (2) y de la corredera (3) son diferentes.",
+      "tags": ["velocidades", "aceleraciones"]
+    },
+    {
+      "id": "2223-05", "fuente": "Examen 2022-2023", "tema": 4, "dificultad": "dificil",
+      "imagen": null,
+      "enunciado": "En el instante mostrado las barras 2 y 4 son perpendiculares. La barra 2 gira con sentido horario y velocidad angular ω₂ constante. ¿Cuál es la velocidad aparente de A₅ respecto de 2?",
+      "opciones": [
+        {"id": "a", "texto": "V = (L/2)·tg θ·ω₂ î − (L/2)·ω₂ ĵ"},
+        {"id": "b", "texto": "V = −L·ω₂ î + L·ω₂ ĵ"},
+        {"id": "c", "texto": "Cero"}
+      ],
+      "correcta": "c",
+      "explicacion": "V_A5 = ω₂ × R_(A5/O) + V_(A5/2). Como en este instante V_A5 y V_A2 tienen la misma dirección, la velocidad aparente V_(A5/2) es nula.",
+      "tags": ["velocidad relativa", "velocidad aparente"]
+    },
+    {
+      "id": "2223-06", "fuente": "Examen 2022-2023", "tema": 5, "dificultad": "dificil",
+      "imagen": null,
+      "enunciado": "En el instante mostrado las barras 2 y 4 son perpendiculares; la barra 2 gira con sentido horario y velocidad angular ω₂ constante. ¿Cuál es el módulo de la aceleración de A₄?",
+      "opciones": [
+        {"id": "a", "texto": "A_A4 = ω₂²·R_(A4/O)"},
+        {"id": "b", "texto": "A_A4 = 2·ω₂·V_(A4/2)"},
+        {"id": "c", "texto": "Cero"}
+      ],
+      "correcta": "c",
+      "explicacion": "Como V_A4 y V_A2 tienen la misma dirección, la velocidad aparente V_(A4/2) es nula; el desarrollo de la aceleración relativa (incluido el término de Coriolis) conduce a A_A4 = 0 en ese instante.",
+      "tags": ["aceleraciones", "Coriolis"]
+    },
+    {
+      "id": "2223-07", "fuente": "Examen 2022-2023", "tema": 7, "dificultad": "dificil",
+      "imagen": null,
+      "enunciado": "En la barra 4 actúa una fuerza F₄ equilibrada estáticamente por un momento motor M₁₂ en la barra 2. Al establecer el equilibrio:",
+      "opciones": [
+        {"id": "a", "texto": "Todas las barras están sometidas a esfuerzo"},
+        {"id": "b", "texto": "Ni la barra 5 ni la barra 6 están sometidas a esfuerzo"},
+        {"id": "c", "texto": "Únicamente la barra 6 no está sometida a esfuerzo"}
+      ],
+      "correcta": "b",
+      "explicacion": "Analizando la barra 6 (sin fuerzas exteriores) sus dos fuerzas de restricción deberían ser colineales, pero las direcciones impuestas (vertical y la del segmento CD) son incompatibles: deben ser nulas. Por acción–reacción tampoco la barra 5 está sometida a esfuerzo.",
+      "tags": ["estático", "fuerzas de restricción"]
+    },
+    {
+      "id": "2223-10", "fuente": "Examen 2022-2023", "tema": 9, "dificultad": "media",
+      "imagen": null,
+      "enunciado": "Transmisión con engranajes interiores. Si m es el módulo, Z₁ el nº de dientes de la rueda pequeña y Z₂ el de la grande, la distancia entre centros es:",
+      "opciones": [
+        {"id": "a", "texto": "E = m·(Z₂ − Z₁)"},
+        {"id": "b", "texto": "E = m·(Z₁ + Z₂)/2"},
+        {"id": "c", "texto": "E = m·(Z₂ − Z₁)/2"}
+      ],
+      "correcta": "c",
+      "explicacion": "En engranajes interiores la distancia entre centros es la mitad de la diferencia de los diámetros primitivos: E = (D₂ − D₁)/2 = m·(Z₂ − Z₁)/2.",
+      "tags": ["engranajes interiores", "distancia entre centros"]
+    },
+    {
+      "id": "2324b-01", "fuente": "Examen 2023-2024 (2ª parte)", "tema": 4, "dificultad": "media",
+      "imagen": null,
+      "enunciado": "El eslabón 2 gira con velocidad angular ω₂ antihoraria conocida. En el instante mostrado, la velocidad lineal del elemento deslizador 5 es:",
+      "opciones": [
+        {"id": "a", "texto": "Vertical con sentido ascendente"},
+        {"id": "b", "texto": "La velocidad del deslizador 5 es nula"},
+        {"id": "c", "texto": "Vertical con sentido descendente"}
+      ],
+      "correcta": "c",
+      "explicacion": "Construyendo el polígono de velocidades a partir de ω₂, la velocidad del deslizador 5, guiado en dirección vertical, resulta dirigida verticalmente hacia abajo (sentido descendente).",
+      "tags": ["velocidades", "deslizador"]
+    },
+    {
+      "id": "2425b-01", "fuente": "Examen 2024-2025 (Bloque B)", "tema": 6, "dificultad": "media",
+      "imagen": null,
+      "enunciado": "La barra 2 gira con velocidad angular constante ω₂ en sentido antihorario. La aceleración de Coriolis del eslabón 3 respecto del 4 es:",
+      "opciones": [
+        {"id": "a", "texto": "Perpendicular a la barra inclinada AB y hacia arriba"},
+        {"id": "b", "texto": "Nula"},
+        {"id": "c", "texto": "Perpendicular a la barra inclinada AB y hacia abajo"}
+      ],
+      "correcta": "b",
+      "explicacion": "La aceleración de Coriolis A_cor = 2·ω·V_rel. Si en ese instante la velocidad relativa entre 3 y 4 es nula (o ω relativa nula según el caso), la aceleración de Coriolis del eslabón 3 respecto del 4 es nula.",
+      "tags": ["Coriolis", "aceleración relativa"]
+    }
+  ]
+}
